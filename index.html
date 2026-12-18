@@ -456,7 +456,7 @@ const iconPaths={'arrow-up-down':'<path d="M7 3v18m0 0-4-4m4 4 4-4M17 21V3m0 0-4
 function icon(name){return `<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${iconPaths[name]||iconPaths.sparkles}</svg>`}
 function habitIconName(h){let n=(h.name||'').toLowerCase();if(/água|agua|hidrata/.test(n))return 'droplet';if(/ler|leitura|livro/.test(n))return 'book-open';if(/exerc|moviment|caminh|pilates|danç|danc|corr/.test(n))return 'activity';if(/medit|respir|terap/.test(n))return 'heart';if(/café|cafe/.test(n))return 'coffee';let a=(h.area||'Pessoal').toLowerCase();return ({'saúde':'heart','casa':'house','pets':'paw','trabalho':'briefcase','família':'users','voluntariado':'heart','pessoal':'sparkles','estudos':'book-open'})[a]||'sparkles'}
 document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon)});
-const pageHeadingIcons={home:"house",sleep:"moon",reading:"book-open",memories:"sparkles",myspace:"notebook-pen",habits:"sprout",insights:"chart-no-axes-column-increasing",settings:"settings"};
+const pageHeadingIcons={home:"house",sleep:"moon",reading:"book-open",tasks:"list-check",memories:"sparkles",myspace:"notebook-pen",habits:"sprout",insights:"chart-no-axes-column-increasing",settings:"settings"};
 document.querySelectorAll(".page").forEach(page=>{let h=page.querySelector("h1");let key=page.id;if(h&&!h.querySelector(".page-title-icon")){let mark=document.createElement("span");mark.className="page-title-icon";mark.innerHTML=icon(pageHeadingIcons[key]||"sparkles");h.prepend(mark)}});
 
 
