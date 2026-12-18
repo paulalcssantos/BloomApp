@@ -25,7 +25,6 @@
 - [Atualização de uma versão já instalada](#atualização-de-uma-versão-já-instalada)
 - [Cuidados importantes](#cuidados-importantes)
 - [Arquivos do projeto](#arquivos-do-projeto)
-- [Histórico desta versão](#histórico-desta-versão)
 
 ---
 
@@ -353,23 +352,7 @@ A exportação usa recursos criptográficos do navegador e requer um contexto se
 
 ## Instalação e publicação
 
-O Bloom é um aplicativo web estático. Pode ser hospedado em um serviço de páginas estáticas, como GitHub Pages.
-
-### Publicar no GitHub Pages
-
-1. Baixe e extraia o ZIP.
-2. Abra o repositório do Bloom no GitHub.
-3. Envie os arquivos do pacote para a pasta publicada pelo GitHub Pages, mantendo todos no mesmo diretório:
-   - `index.html`
-   - `manifest.json`
-   - `sw.js`
-   - `bloom-icon.svg`
-   - `apple-touch-icon.png`
-   - `README.md`
-4. Aguarde a publicação terminar.
-5. Abra o endereço HTTPS do site no navegador.
-
-O `index.html`, o manifesto, o service worker e os ícones precisam manter os nomes e caminhos esperados pelo aplicativo. Não renomeie esses arquivos sem atualizar também as referências no código.
+O Bloom é um aplicativo web estático. 
 
 ### Adicionar à tela inicial do iPhone
 
@@ -394,9 +377,8 @@ Depois:
 
 1. Extraia o novo pacote.
 2. Substitua os arquivos antigos pelos arquivos da nova versão, mantendo os nomes.
-3. Publique as alterações no mesmo local do GitHub Pages.
-4. Feche o Bloom no Safari ou na tela inicial.
-5. Abra novamente o endereço e aguarde o carregamento.
+3. Feche o Bloom no Safari ou na tela inicial.
+4. Abra novamente o endereço e aguarde o carregamento.
 
 O projeto utiliza um service worker para armazenar em cache os arquivos estáticos do aplicativo. A versão do cache é atualizada nas versões do Bloom para solicitar os novos arquivos. Se a versão antiga continuar aparecendo, feche todas as abas do site, aguarde um pouco e abra novamente. Em último caso, consulte as configurações de dados de sites do Safari — faça isso somente depois de confirmar que seu backup está salvo, pois apagar dados do site pode remover os dados locais.
 
@@ -425,32 +407,3 @@ O projeto utiliza um service worker para armazenar em cache os arquivos estátic
 | `apple-touch-icon.png` | Ícone utilizado em dispositivos Apple ao adicionar à tela inicial. |
 | `README.md` | Este guia de uso, instalação e cuidados. |
 
----
-
-## Histórico desta versão
-
-### V52 — Tarefas de hoje na tela inicial
-
-- O cartão “Registros no mês” foi substituído por “Tarefas hoje”.
-- O indicador mostra tarefas concluídas sobre o total de tarefas do dia, no mesmo formato do cartão “Hábitos hoje”.
-- Tarefas pendentes atrasadas também entram no total; tarefas concluídas entram quando foram concluídas hoje.
-
-### V51 — Ajustes da apresentação e dos Insights
-
-- A saudação da tela inicial passou a apresentar o Bloom como “Um espaço para acompanhar a sua vida, com leveza.”
-- O rodapé da tela inicial agora lista Hábitos, Tarefas, Sono e Leituras.
-- O destaque de leitura nos Insights passou a contar os livros com data de início no período, em vez de repetir a quantidade de livros concluídos exibida no resumo.
-
-
-
-### V43
-
-- Corrigido o título do resumo de Insights para acompanhar corretamente o período selecionado: semana, mês ou ano.
-- As categorias do Meu espaço passaram a acompanhar as áreas dos hábitos: Saúde, Casa, Pets, Trabalho, Família, Voluntariado, Pessoal e Estudos.
-- Adicionada a categoria Outros.
-- Anotações antigas com a categoria Ideias são preservadas e convertidas para Outros.
-
-
-## Tarefas (V49)
-
-A aba Tarefas permite criar tarefas pontuais com título, categoria e data. As categorias seguem as áreas dos Hábitos. Tarefas não concluídas permanecem pendentes e, a partir do dia seguinte à data planejada, aparecem no dia atual com a indicação de atraso. Ao marcar o check, o Bloom registra internamente a data do check para alimentar os Insights por semana, mês, ano e categoria. Não há pontos, recorrência ou campo de data de conclusão para preencher. A aba Tarefas ocupa o lugar de Memórias na navegação inferior; Memórias fica acessível pelo ícone na barra superior.
