@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bloom-static-v28';
+const CACHE_NAME = 'bloom-static-v29';
 const APP_FILES = ['./', './index.html', './manifest.json', './bloom-icon.svg', './apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await cache.addAll(APP_FILES);await self.skipWaiting();})());
