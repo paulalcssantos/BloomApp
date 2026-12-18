@@ -1,0 +1,24 @@
+{
+  "name": "Bloom — sua vida, com leveza",
+  "short_name": "Bloom",
+  "description": "Um espaço pessoal para acompanhar hábitos, tarefas, sono e leituras, guardar memórias e reunir anotações com leveza.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FCFAF8",
+  "theme_color": "#FCFAF8",
+  "icons": [
+    {
+      "src": "./bloom-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
