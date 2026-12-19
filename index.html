@@ -109,7 +109,7 @@ body{background:#F7E7EA;color:#514744}header,.nav{background:rgba(252,250,246,.9
 .routine-item{display:flex;align-items:center;gap:12px;padding:13px 3px;border-bottom:1px solid #F7E7EA}.routine-check{width:30px;height:30px;border-radius:10px;border:1px solid #F7E7EA;background:#F7E7EA;color:#FFFFFF;font-weight:800}.routine-item.is-done .routine-check{background:#806F69;border-color:#806F69}.routine-copy{display:flex;flex:1;flex-direction:column;gap:4px}.routine-copy small{color:#806F69;font-size:11px}.routine-item.is-done .routine-copy b{text-decoration:line-through;color:#806F69}
 .day-progress{background:#F7E7EA;border-radius:17px;padding:14px;margin:14px 0}.day-progress-head,.day-progress-foot{display:flex;justify-content:space-between;font-size:11px;color:#806F69}.day-progress-head b{color:#514744}.day-progress-track{height:8px;background:#F7E7EA;border-radius:9px;margin:10px 0;overflow:hidden}.day-progress-track span{display:block;height:100%;background:#806F69;border-radius:9px}
 .calendar-grid{margin-top:12px}.calendar-weekdays,.calendar-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calendar-weekdays span{text-align:center;font-size:10px;color:#806F69;padding:5px}.calendar-day{min-height:42px;border:1px solid transparent;border-radius:11px;background:#F7E7EA;color:#514744;position:relative}.calendar-day.muted{opacity:.35}.calendar-day.selected{background:#F7E7EA;border-color:#806F69;font-weight:800}.calendar-day.today{outline:1px solid #806F69}.calendar-day i,.mini-month button.has-items:after{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:4px;height:4px;background:#806F69;border-radius:50%}.calendar-year{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.year-month{border:1px solid #F7E7EA;border-radius:13px;padding:8px;background:#F7E7EA}.year-month>b{display:block;text-transform:capitalize;font-size:11px;margin-bottom:7px}.mini-month{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.mini-month i{height:19px}.mini-month button{position:relative;border:0;background:#F7E7EA;border-radius:5px;font-size:8px;padding:3px 0;color:#514744}.mini-month button.selected{background:#F7E7EA;outline:1px solid #806F69}
-.sleep-chart-wrap{position:relative;padding-top:4px}.sleep-goal-line{position:absolute;z-index:2;left:0;right:0;top:calc(4px + 110px - 73.33px);border-top:1px dashed #CDA77F;pointer-events:none}.sleep-goal-line span{position:absolute;right:0;top:-13px;background:#F7E7EA;padding:1px 4px;font-size:9px;color:#806F69}.sleep-chart{position:relative;z-index:1}
+.sleep-chart-wrap{position:relative;padding-top:4px}.sleep-goal-line{position:absolute;z-index:2;left:0;right:0;top:calc(4px + 110px - 73.33px + 15px);border-top:1px dashed #CDA77F;pointer-events:none}.sleep-goal-line span{position:absolute;right:0;top:-13px;background:#F7E7EA;padding:1px 4px;font-size:9px;color:#806F69}.sleep-chart{position:relative;z-index:1}
 @media(max-width:390px){.home-actions button{font-size:10px}.calendar-year{grid-template-columns:repeat(2,1fr)}}
 
 /* Bloom V10 — paleta oficial Vanilla / Caramel / Almond / Coffee / Mocca / Espresso */
@@ -405,7 +405,203 @@ p,.sub,.small,.habit-frequency,.task-meta,.achievement small{color:#927F78!impor
 .task-day-summary{display:flex;justify-content:space-between;align-items:center;color:var(--brown2);font-size:12px;padding:3px 2px 10px}
 .task-list-card{padding:15px}.task-entry{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.task-entry:last-child{border-bottom:0}.task-entry-check{width:31px;height:31px;border:1px solid #EABFC6;border-radius:50%;background:#FFFFFF;color:#806F69;display:grid;place-items:center;flex:none;padding:0}.task-entry-check.done{background:#EABFC6;color:#514744;border-color:#CDA77F}.task-entry-main{flex:1;min-width:0}.task-entry-title{font-size:14px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}.task-entry.done .task-entry-title{text-decoration:line-through;color:#927F78}.task-entry-meta{font-size:11px;color:#806F69;margin-top:4px;display:flex;gap:7px;flex-wrap:wrap}.task-late{font-size:10px;color:#A66F58;background:#F8ECE7;border-radius:20px;padding:3px 7px;white-space:nowrap}.task-done-label{font-size:10px;color:#806F69;background:#F7E7EA;border-radius:20px;padding:3px 7px;white-space:nowrap}.task-entry-actions{display:flex;gap:5px;flex:none}.task-entry-actions button{width:30px;height:30px;padding:0;display:grid;place-items:center}.task-entry-actions .line-icon{width:15px;height:15px}.memories-insight-number{display:block;font-size:30px;margin:7px 0 2px;color:var(--brown)}
 @media(max-width:390px){.head-actions .icon-btn{padding:7px 5px}.task-entry{gap:8px}.task-entry-actions{gap:3px}.task-entry-actions button{width:27px;height:27px}}
-</style></head>
+</style>
+<style id="bloom-v58-approved-colors">
+/* Bloom V58 — reprodução da referência aprovada. Somente cores. */
+:root{
+  --bloom-bg:#FCF9F5;
+  --bloom-brown:#805844;
+  --bloom-brown-dark:#704B39;
+  --bloom-pink:#E7AEB8;
+  --bloom-pink-light:#F9E7E9;
+  --bloom-rose:#B96F7D;
+  --bloom-border:#F0E6E0;
+  --bloom-white:#FFFFFF;
+  --bloom-muted:#927F76;
+}
+html,body{background:var(--bloom-bg)!important;color:var(--bloom-brown-dark)!important}
+header,.nav{background:rgba(252,249,245,.98)!important;border-color:var(--bloom-border)!important}
+.brand,.brand span{color:var(--bloom-brown)!important}
+.icon-btn,.nav button,.nav button.active{color:var(--bloom-brown)!important}
+
+/* Cabeçalho principal claro, como na imagem aprovada */
+.home-hero{
+  background:#FFFFFF!important;color:var(--bloom-brown)!important;
+  border:1px solid var(--bloom-border)!important;
+  box-shadow:0 5px 18px rgba(72,48,37,.055)!important;
+}
+.home-hero h1,.home-hero p,.home-hero .hero-foot{color:var(--bloom-brown-dark)!important}
+.home-hero .eyebrow{color:var(--bloom-brown)!important}
+.home-hero:before,.home-hero:after{border-color:rgba(128,88,68,.17)!important}
+.home-hero .hero-mark,.home-hero .hero-spark{color:var(--bloom-brown)!important}
+
+/* Apenas os quatro cards de indicadores da página inicial ficam marrons */
+#home .stats .stat,#home .stats .stat:nth-child(n){
+  background:var(--bloom-brown)!important;
+  border:1px solid var(--bloom-brown)!important;
+  color:#FFFFFF!important;
+  box-shadow:0 5px 16px rgba(72,48,37,.10)!important;
+}
+#home .stats .stat .label,
+#home .stats .stat .num,
+#home .stats .stat strong{color:#FFFFFF!important}
+
+/* Ícones dentro de círculos rosa antigo — desenho visível em rosa escuro */
+#home .stats .stat .bubble{
+  background:var(--bloom-pink-light)!important;
+  border:1px solid var(--bloom-pink-light)!important;
+  color:var(--bloom-rose)!important;
+}
+#home .stats .stat .bubble .line-icon,
+#home .stats .stat .bubble svg,
+#home .stats .stat .bubble i{color:var(--bloom-rose)!important;stroke:var(--bloom-rose)!important}
+
+/* Todos os demais cards permanecem claros em todas as páginas */
+.card,.stat,.month,.book-card,.insight-box,.year-month,
+.memory-card,.memory-feature,.memory-random,.note-card,
+.myspace-intro,.weekly-reminder,.habit-summary-card,
+.habit-summary-feature,.reading-insight-card,.sleep-insight-tile,
+.weekly-summary-tile,.reading-stat,.achievement-card,
+.accompaniment-card,.task-date-card,.task-list-card{
+  background:#FFFFFF!important;
+  border-color:var(--bloom-border)!important;
+  color:var(--bloom-brown-dark)!important;
+  box-shadow:0 4px 15px rgba(72,48,37,.045)!important;
+}
+.card h1,.card h2,.card h3,.card strong,.card b,
+.page h1,.page h2,.page h3,.stat .num,.stat .label,
+.points,.big,.quote,.habit-title,.habit-summary-card strong,
+.habit-summary-feature b,.reading-insight-card strong,
+.sleep-insight-tile strong,.weekly-summary-tile strong,
+.memory-year-title,.memory-detail-note,.note-card h3,
+.reading-stat>strong,.reading-goal-line strong{color:var(--bloom-brown-dark)!important}
+.card p,.card small,.card label,.card .sub,.sub,.small,
+.habit-frequency,.task-meta,.achievement small,
+.habit-summary-card>div,.habit-summary-feature>div,
+.habit-summary-feature small,.reading-insight-card .label,
+.reading-insight-card small,.sleep-insight-tile small,
+.sleep-insight-note,.weekly-summary-tile span,
+.memory-date,.note-date,.memory-month-title,
+.progress-meta{color:var(--bloom-muted)!important}
+
+/* Áreas suaves de apoio e ícones das páginas */
+.journey,.reminder,.today-note,.day-progress,
+.habit-summary-focus,.memory-feature,.weekly-reminder{
+  background:#FBF3F2!important;border-color:#F0DFDE!important;
+  color:var(--bloom-brown-dark)!important;
+}
+.bubble,.habit-icon,.habit-icon.pink,.page-title-icon,
+.memory-feature-icon,.achievement-medal,.today-note-icon,
+.nav button.active b{
+  background:var(--bloom-pink-light)!important;
+  color:var(--bloom-rose)!important;
+  border-color:#F0D3D8!important;
+}
+.bubble .line-icon,.habit-icon .line-icon,.page-title-icon .line-icon,
+.memory-feature-icon .line-icon,.achievement-medal .line-icon,
+.habit-summary-card .line-icon,.habit-summary-feature .line-icon{
+  color:var(--bloom-rose)!important;stroke:var(--bloom-rose)!important;
+}
+.today-note strong,.day-progress-head b,.day-progress-head,
+.day-progress-foot,.weekly-reminder p{color:var(--bloom-brown-dark)!important}
+.today-note span,.today-note-arrow,.eyebrow{color:var(--bloom-brown)!important}
+
+/* Botões, campos e estados interativos */
+.primary{background:var(--bloom-brown)!important;color:#FFFFFF!important;border-color:var(--bloom-brown)!important}
+.secondary,.tiny,.text-btn,.edit-icon,.delete-icon,.book-icon-btn,
+.memory-actions button,.note-actions button,.task-entry-actions button{
+  background:#FFFFFF!important;color:var(--bloom-brown)!important;border-color:var(--bloom-border)!important;
+}
+.controls select,.controls input,.field,textarea,.modal input,.modal select,
+.modal textarea,.tabs button,.memory-toolbar,.memory-toolbar select,
+.sleep-quality select{
+  background:#FFFFFF!important;color:var(--bloom-brown-dark)!important;border-color:var(--bloom-border)!important;
+}
+.modal,.memory-detail{background:var(--bloom-bg)!important;color:var(--bloom-brown-dark)!important}
+.memory-detail-note{color:var(--bloom-brown-dark)!important}
+.pill,.check.done,.routine-check,.task-entry-check.done,
+.calendar-day.selected,.month-days button.done,.tabs button.active{
+  background:var(--bloom-pink-light)!important;color:var(--bloom-rose)!important;
+  border-color:#E7AEB8!important;
+}
+.check,.routine-check{border-color:#E7AEB8!important}
+.progress,.bar,.day-progress-track,.sleep-bar-wrap{background:#F7E7E9!important}
+.progress span,.bar span,.day-progress-track span,.sleep-bar.good{background:var(--bloom-pink)!important}
+.sleep-bar.low,.sleep-bar.emptybar{background:#F7E7E9!important}
+.stars,.rating-star:before{color:var(--bloom-rose)!important}
+.task input{accent-color:var(--bloom-rose)!important}
+.book-cover.placeholder,.cover-grid-placeholder,.memory-photo,
+.memory-detail-photo{background:#F7E7E9!important}
+.calendar-day,.month-days button,.mini-month button,.year-month{
+  background:#FFFFFF!important;color:var(--bloom-brown-dark)!important;border-color:var(--bloom-border)!important;
+}
+.calendar-day i,.mini-month button.has-items:after{background:var(--bloom-rose)!important}
+.nav button.active{color:var(--bloom-brown)!important}
+.nav button.active b{background:var(--bloom-pink-light)!important}
+.achievement-card.locked .achievement-medal{background:#FFFFFF!important;color:var(--bloom-rose)!important;border-color:#E7AEB8!important}
+@media(max-width:390px){.nav button.active b{background:var(--bloom-pink-light)!important}}
+</style>
+
+
+<style id="bloom-v59-insights-chart-colors">
+/* Área em foco: mesma superfície dos outros três cards do resumo de hábitos. */
+#habitSummary .habit-summary-grid>.habit-summary-feature.habit-summary-focus{
+  background:#FFFFFF!important;
+  border:1px solid #F0E6E0!important;
+  box-shadow:0 4px 15px rgba(72,48,37,.045)!important;
+  color:#704B39!important;
+}
+#habitSummary .habit-summary-focus>div,
+#habitSummary .habit-summary-focus>div span{color:#927F76!important}
+#habitSummary .habit-summary-focus .line-icon{color:#B96F7D!important;stroke:#B96F7D!important}
+#habitSummary .habit-summary-focus b{color:#704B39!important}
+#habitSummary .habit-summary-focus small{color:#927F76!important}
+
+/* Gráfico de sono: marrom para 8h ou mais; rosa mais intenso para menos de 8h. */
+.sleep-chart-day .sleep-bar.good{background:#805844!important}
+.sleep-chart-day .sleep-bar.low{background:#E7AEB8!important}
+.sleep-chart-day .sleep-bar.emptybar{background:#F9E7E9!important}
+.sleep-chart-day .sleep-bar-wrap{background:#F9E7E9!important}
+.sleep-goal-line{top:calc(4px + 110px - 73.33px + 15px)!important}
+.sleep-goal-line span{background:#FFFFFF!important;color:#805844!important}
+.sleep-legend{display:flex!important;align-items:center!important;gap:16px!important;flex-wrap:wrap!important;color:#927F76!important}
+.sleep-legend>span{display:inline-flex!important;align-items:center!important;gap:6px!important}
+.sleep-legend-dot{display:inline-block!important;width:10px!important;height:10px!important;border-radius:50%!important;flex:none!important}
+.sleep-legend-goal{background:#805844!important}
+.sleep-legend-below{background:#E7AEB8!important}
+
+/* Insights: quatro indicadores com o mesmo marrom e contraste da Home aprovada. */
+#weeklySummary .weekly-summary-grid .weekly-summary-tile{
+  background:#805844!important;
+  border:1px solid #805844!important;
+  box-shadow:0 5px 16px rgba(72,48,37,.10)!important;
+}
+#weeklySummary .weekly-summary-tile span,
+#weeklySummary .weekly-summary-tile strong{
+  color:#FFFFFF!important;
+}
+#weeklySummary .weekly-summary-tile strong{font-weight:800!important}
+#weeklySummary .weekly-reminder{
+  background:#F9E7E9!important;
+  border:1px solid #F0D9DC!important;
+}
+#weeklySummary .weekly-reminder .eyebrow{color:#805844!important}
+#weeklySummary .weekly-reminder p{color:#704B39!important}
+
+/* Indicadores e cartões analíticos das demais seções de Insights com acentos rosa. */
+#insights .insight-box{
+  background:#FFFFFF!important;
+  border:1px solid #F0E6E0!important;
+  color:#704B39!important;
+}
+#insights .insight-box .eyebrow{color:#805844!important}
+#insights .insight-box .big,
+#insights .insight-box .memories-insight-number{color:#805844!important}
+#insights .insight-box .bar{background:#F9E7E9!important}
+#insights .insight-box .bar span{background:#E7AEB8!important}
+</style>
+
+</head>
 <body><div class="app">
 <header><div class="brand">Bloom</div><div class="head-actions"><button class="icon-btn" aria-label="Meu espaço" onclick="showPage('myspace')" data-icon="notebook-pen"></button><button class="icon-btn" aria-label="Memórias" onclick="showPage('memories')" data-icon="sparkles"></button><button class="icon-btn" aria-label="Configurações" onclick="showPage('settings')" data-icon="settings"></button></div></header>
 <main>
@@ -418,7 +614,7 @@ p,.sub,.small,.habit-frequency,.task-meta,.achievement small{color:#927F78!impor
 <section id="habits" class="page"><div class="eyebrow">SEU RITMO, SUA EVOLUÇÃO</div><h1>Hábitos </h1><p>Seu ano inteiro, um pequeno passo por vez.</p><div class="section-head"><h3>Meus hábitos</h3><button class="primary" onclick="openModal('habit')"> Novo hábito</button></div><div class="card retro-card"><div class="section-head"><h3>Registrar hábito</h3><span class="small">Escolha uma data</span></div><div class="habit-date-control"><button class="secondary habit-date-arrow" type="button" onclick="shiftHabitRecordDate(-1)" aria-label="Dia anterior" title="Dia anterior">‹</button><input type="date" id="habitRecordDate" class="field" value="${today}" max="${today}" onchange="setHabitRecordDate(this.value)"><button class="secondary habit-date-arrow" type="button" onclick="shiftHabitRecordDate(1)" aria-label="Próximo dia" title="Próximo dia">›</button><button class="text-btn habit-today-btn" id="habitTodayBtn" type="button" onclick="habitRecordToday()">Hoje</button></div><p class="small" style="margin:8px 0 0">Você pode registrar ou corrigir qualquer dia anterior.</p></div><div class="card" id="habitList"></div><div class="habit-summary-section"><div class="section-head"><h3>Resumo do mês</h3><input type="month" id="habitSummaryMonth" class="field" value="${today.slice(0,7)}" max="${today.slice(0,7)}" onchange="renderHabitSummary()"></div><div id="habitSummary" class="habit-summary"></div></div></section>
 <section id="tasks" class="page"><div class="eyebrow">ORGANIZE SEU DIA</div><h1>Minhas tarefas</h1><p>Uma coisa de cada vez, no seu ritmo.</p><div class="card task-date-card"><div class="day-switch"><button class="secondary" type="button" onclick="shiftTaskDate(-1)" aria-label="Dia anterior">‹</button><div><b id="taskDayLabel"></b><input type="date" id="taskDateInput" class="field" onchange="setTaskDate(this.value)"></div><button class="secondary" type="button" onclick="shiftTaskDate(1)" aria-label="Próximo dia">›</button></div><div class="task-date-actions"><button class="text-btn" type="button" onclick="taskToday()">Hoje</button><button class="primary" type="button" onclick="openModal('task')">Nova tarefa</button></div></div><div id="taskDaySummary" class="task-day-summary"></div><div id="taskList" class="card task-list-card"></div></section>
 <section id="routine" class="page"><div class="eyebrow">SEU DIA A DIA</div><h1>Rotina</h1><p>Uma visão única das atividades planejadas para cada dia.</p><div class="card"><div class="day-switch"><button class="secondary" onclick="shiftRoutineDay(-1)">‹</button><div><b id="routineDayLabel"></b><input type="date" id="routineDateInput" class="field" onchange="setRoutineDate(this.value)"></div><button class="secondary" onclick="shiftRoutineDay(1)">›</button></div><div class="day-progress" id="dayProgress"></div><div class="section-head"><h3>Minhas tarefas</h3><button class="primary" onclick="openModal('task')"> Nova tarefa</button></div><div id="dayTaskList"></div><div class="section-head"><h3>Minha rotina</h3><button class="secondary" onclick="openModal('routine')"> Nova atividade</button></div><div id="routineList"></div></div></section>
-<section id="sleep" class="page"><div class="eyebrow">DESCANSO E RECUPERAÇÃO</div><h1>Meu sono</h1><p>Acompanhe o sono noturno e os cochilos. A meta diária é de 8 horas.</p><div class="card"><div class="section-head"><h3>Registrar período</h3><button class="primary" onclick="openSleepModal('night')">Sono noturno</button></div><button class="secondary" onclick="openSleepModal('nap')">Adicionar cochilo</button><div class="sleep-date-row"><button class="secondary sleep-date-arrow" type="button" onclick="shiftSleepDate(-1)" aria-label="Dia anterior">‹</button><input type="date" id="sleepDate" aria-label="Data do registro de sono" class="field" value="${today}" max="${today}" onchange="selectedSleepDate=this.value;renderSleep()"><button class="secondary sleep-date-arrow" type="button" onclick="shiftSleepDate(1)" aria-label="Próximo dia">›</button><button class="text-btn" type="button" onclick="sleepToday()">Hoje</button></div><div id="sleepDaySummary" style="margin-top:14px"></div></div><div class="card"><h3>Seu mês em números</h3><div id="sleepInsights" class="sleep-insights"></div></div><div class="card"><div class="section-head"><h3>Evolução mensal</h3><input type="month" id="sleepMonth" class="field" onchange="sleepMonth=this.value;renderSleep()"></div><div id="sleepMonthChart"></div><div class="legend"><span>● Dentro da meta</span><span>● Abaixo de 8h</span></div></div><div class="card"><h3>Histórico</h3><div id="sleepHistory"></div></div></section>
+<section id="sleep" class="page"><div class="eyebrow">DESCANSO E RECUPERAÇÃO</div><h1>Meu sono</h1><p>Acompanhe o sono noturno e os cochilos. A meta diária é de 8 horas.</p><div class="card"><div class="section-head"><h3>Registrar período</h3><button class="primary" onclick="openSleepModal('night')">Sono noturno</button></div><button class="secondary" onclick="openSleepModal('nap')">Adicionar cochilo</button><div class="sleep-date-row"><button class="secondary sleep-date-arrow" type="button" onclick="shiftSleepDate(-1)" aria-label="Dia anterior">‹</button><input type="date" id="sleepDate" aria-label="Data do registro de sono" class="field" value="${today}" max="${today}" onchange="selectedSleepDate=this.value;renderSleep()"><button class="secondary sleep-date-arrow" type="button" onclick="shiftSleepDate(1)" aria-label="Próximo dia">›</button><button class="text-btn" type="button" onclick="sleepToday()">Hoje</button></div><div id="sleepDaySummary" style="margin-top:14px"></div></div><div class="card"><h3>Seu mês em números</h3><div id="sleepInsights" class="sleep-insights"></div></div><div class="card"><div class="section-head"><h3>Evolução mensal</h3><input type="month" id="sleepMonth" class="field" onchange="sleepMonth=this.value;renderSleep()"></div><div id="sleepMonthChart"></div><div class="legend sleep-legend"><span><i class="sleep-legend-dot sleep-legend-goal"></i>Dentro da meta</span><span><i class="sleep-legend-dot sleep-legend-below"></i>Abaixo de 8h</span></div></div><div class="card"><h3>Histórico</h3><div id="sleepHistory"></div></div></section>
 <section id="reading" class="page"><div class="eyebrow">MEU CANTINHO DE LEITURA</div><h1>Minhas leituras</h1><p>Livros iniciados, concluídos e aqueles que ainda quero conhecer.</p><div class="reading-year-summary"><div class="card reading-stat"><span class="small">LIDOS EM <span id="readingYearLabel">2026</span></span><strong id="readingYearCount">0</strong></div><div class="card reading-stat"><span class="small">TOTAL DE LIVROS LIDOS</span><strong id="readingAllTimeCount">0</strong></div><div class="card reading-stat"><span class="small">META DO ANO</span><div class="reading-goal-line"><strong id="readingGoalCount">0</strong><span id="readingGoalTarget">de 8</span></div><div class="reading-goal-bar"><span id="readingGoalBar"></span></div><label class="small" for="readingGoalInput">Meta de livros</label><input id="readingGoalInput" class="field" type="number" min="0" max="300" step="1" value="8" onchange="saveReadingGoal(this.value)"></div></div><div class="section-head reading-head"><h3>Minha estante</h3><button class="primary" onclick="openModal('book')">Adicionar livro</button></div><div class="reading-toolbar"><label class="small" for="readingYearFilter">Ano</label><select id="readingYearFilter" class="field" onchange="setReadingYear(this.value)"></select><button id="readingSortBtn" class="secondary reading-sort-btn" type="button" onclick="toggleReadingSort()" aria-label="Ordenar por data" title="Ordenar por data"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18m0 0-4-4m4 4 4-4M17 21V3m0 0-4 4m4-4 4 4"/></svg></button><div class="tabs" role="group" aria-label="Visualização da estante"><button id="readingListBtn" class="active" onclick="setReadingView('list')" aria-label="Visualização em lista">Lista</button><button id="readingGridBtn" onclick="setReadingView('grid')" aria-label="Visualização em grade">Capas</button></div></div><label class="small" for="readingSearch">Buscar por livro ou autor</label><input id="readingSearch" class="field" type="search" placeholder="Digite o título ou o nome do autor" oninput="renderBooks()"><div id="bookList" class="book-grid list-view"></div><div id="readingInsights" class="reading-insights"></div></section>
 <section id="calendar" class="page"><div class="eyebrow">VISÃO DO TEMPO</div><h1>Agenda</h1><p>Um panorama dos seus dias, semanas e meses.</p><div class="card"><div class="controls"><select id="calendarView" onchange="renderCalendar()"><option value="month">Mensal</option><option value="week">Semanal</option><option value="year">Anual</option></select><button class="secondary" onclick="calendarShift(-1)">‹</button><input type="date" id="calendarDate" class="field" onchange="renderCalendar()"><button class="secondary" onclick="calendarShift(1)">›</button><button class="primary" onclick="calendarToday()">Hoje</button></div><h3 id="calendarHeading" style="margin:14px 0"></h3><div id="calendarGrid" class="calendar-grid"></div></div><div class="card"><h3>Resumo da data selecionada</h3><div id="calendarOverview"></div><button class="secondary" onclick="openSelectedDay()">Abrir rotina deste dia</button></div></section>
 <section id="memories" class="page"><div class="eyebrow">SEUS MOMENTOS ESPECIAIS</div><h1>Memórias</h1><p>Pequenos momentos que merecem ficar guardados.</p><div class="card memory-feature"><div class="memory-feature-icon">✦</div><h2>Uma viagem no tempo</h2><p>Que tal revisitar uma lembrança especial?</p><button class="primary" style="margin-top:14px;width:100%" onclick="rememberMoment()">Relembre um momento</button><div id="randomMemory" aria-live="polite"></div></div><div class="section-head"><h3>Sua linha do tempo</h3><button class="primary" onclick="addMemory()">Adicionar memória</button></div><div class="memory-toolbar"><label for="memoryYearFilter">Filtrar por ano</label><select id="memoryYearFilter" class="field" onchange="renderMemories()"><option value="all">Todos os anos</option></select></div><div id="memoryList"></div></section><section id="myspace" class="page"><div class="eyebrow">SEU CANTINHO</div><h1>Meu espaço</h1><p>Ideias, pensamentos e anotações para guardar no seu tempo.</p><div class="card myspace-intro"><h2>Um lugar para suas ideias.</h2><p style="margin-top:7px">Guarde uma inspiração, uma referência ou qualquer coisa que queira reencontrar depois.</p><button class="primary" style="margin-top:14px;width:100%" onclick="addNote()">Nova anotação</button></div><div class="myspace-toolbar"><input id="noteSearch" class="field" type="search" placeholder="Buscar nas suas anotações..." oninput="renderNotes()"><select id="noteCategoryFilter" class="field" onchange="renderNotes()" aria-label="Filtrar por categoria"><option value="all">Todas as categorias</option><option>Saúde</option><option>Casa</option><option>Pets</option><option>Trabalho</option><option>Família</option><option>Voluntariado</option><option>Pessoal</option><option>Estudos</option><option>Outros</option></select></div><div id="noteList"></div></section><section id="insights" class="page"><div class="eyebrow">SEU HISTÓRICO</div><h1>Insights</h1><p>Dados automáticos para observar seus padrões, sem cobranças.</p><div class="tabs" style="margin:15px 0"><button class="active" onclick="setInsightPeriod('week',this)">Semana</button><button onclick="setInsightPeriod('month',this)">Mês</button><button onclick="setInsightPeriod('year',this)">Ano</button></div><div id="weeklySummary" class="weekly-summary"><div class="eyebrow" id="periodSummaryHeading">UM RETRATO DA SUA SEMANA</div><div class="weekly-summary-grid"><div class="weekly-summary-tile" style="background:#F7E8EA"><span>Hábitos</span><strong id="weeklyHabitDays">0 dias</strong><span>com registros</span></div><div class="weekly-summary-tile" style="background:#DDEBF5"><span>Sono</span><strong id="weeklySleepAvg">—</strong><span id="weeklySleepMeta">média por noite</span></div><div class="weekly-summary-tile" style="background:#DDECE3"><span>Leituras</span><strong id="weeklyBooksDone">0</strong><span>livros concluídos</span></div><div class="weekly-summary-tile" style="background:#EADCF0"><span>Tarefas</span><strong id="weeklyTasksDone">0</strong><span>concluídas</span></div></div><div class="weekly-reminder"><div class="eyebrow">UM CARINHO PARA VOCÊ</div><p id="weeklyReminderText">Você pode ir no seu próprio ritmo.</p></div></div><div class="insight-box"><div class="eyebrow">CONSISTÊNCIA DOS HÁBITOS</div><div class="big" id="insightHabits">0%</div><p class="sub" id="habitInsightText">dos registros previstos foram realizados.</p><div class="bar"><span id="habitBar" style="width:0%"></span></div></div><div class="insight-box"><div class="eyebrow">DESTAQUE</div><p id="insightNarrative">Adicione registros para começar a descobrir seus padrões.</p></div><div class="insight-box memories-insight-card"><div class="eyebrow">MEMÓRIAS</div><strong class="memories-insight-number" id="insightMemoriesCount">0</strong><p id="insightMemoriesText">momentos registrados no período.</p><button class="secondary" style="margin-top:10px" onclick="showPage('memories')">Ver memórias</button></div></section>
