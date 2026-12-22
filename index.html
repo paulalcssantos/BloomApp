@@ -856,10 +856,11 @@ function renderBooks(){
 
  let q=(document.getElementById("readingSearch")?.value||"").trim().toLocaleLowerCase("pt-BR");
  if(q)books=books.filter(b=>`${b.title||""} ${b.author||""}`.toLocaleLowerCase("pt-BR").includes(q));
- readingInsights(readingYear==="all"?state.books:state.books.filter(b=>readingBookYear(b)===readingYear));
  const favsBtn=document.getElementById("readingFavsBtn");
  if(favsBtn){favsBtn.classList.toggle("active",readingFavoritesOnly);favsBtn.setAttribute("aria-pressed",String(readingFavoritesOnly));}
  if(readingFavoritesOnly)books=books.filter(b=>b.favorite);
+ // Os Insights acompanham os filtros de ano, busca e favoritos da estante.
+ readingInsights(books);
  if(readingView==="grid"){
    list.innerHTML=books.map(b=>`<div class="cover-book-wrap"><button class="cover-tile" onclick="viewBook(${b.id})" aria-label="Ver detalhes de ${esc(b.title)}">${b.cover?`<img class="cover-grid-image" src="${b.cover}" alt="Capa de ${esc(b.title)}">`:`<span class="cover-grid-placeholder">${icon("book-open")}</span>`}<span class="cover-grid-title">${esc(b.title)}</span></button>${b.favorite?`<span class="cover-favorite-mark" aria-label="Favorito">${icon("star")}</span>`:""}</div>`).join("")||`<div class="empty">${readingFavoritesOnly?"Você ainda não tem livros favoritos.":"Nenhum livro encontrado com esse filtro."}</div>`;return
  }
