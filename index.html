@@ -412,6 +412,8 @@ p,.sub,.small,.habit-frequency,.task-meta,.achievement small{color:#927F78!impor
 .note-checklist-add input{flex:1;min-width:0}
 .note-checklist-add button{flex:0 0 auto;padding:0 14px;border:0;border-radius:12px;background:#806F69;color:#fff;font-weight:700}
 .note-checklist-edit-item{display:flex;align-items:center;gap:8px;margin:8px 0}
+.note-checklist-drag{width:28px;height:42px;flex:0 0 28px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:#A18D83;touch-action:none;cursor:grab}
+.note-checklist-edit-item.is-dragging{opacity:.55}
 .note-checklist-edit-item input[type=text]{flex:1;min-width:0}
 .note-checklist-edit-item button{width:36px;height:42px;flex:0 0 36px;border:1px solid #F1EAE6;border-radius:12px;background:#fff;color:#806F69}
 .note-checklist{margin-top:12px;padding-top:11px;border-top:1px solid #F1EAE6}
@@ -1045,19 +1047,41 @@ function renderNotes(){
  const notes=(state.notes||[]).slice().sort((a,b)=>(b.updated||b.created||"").localeCompare(a.updated||a.created||""));
  const filtered=notes.filter(n=>(category==="all"||n.category===category)&&(!query||`${n.title||""} ${n.body||""} ${n.category||""} ${(n.checklist||[]).map(x=>x.text||"").join(" ")}`.toLocaleLowerCase("pt-BR").includes(query)));
  if(!filtered.length){list.innerHTML=`<div class="card empty">${notes.length?"Nenhuma anotação encontrada com esse filtro.":"Suas anotações aparecerão aqui. Você pode guardar uma ideia agora e voltar a ela quando quiser."}</div>`;return}
- list.innerHTML=filtered.map(n=>{const items=Array.isArray(n.checklist)?n.checklist:[],doneCount=items.filter(x=>x.done).length;return `<article class="note-card"><div class="note-card-top"><div style="min-width:0"><h3>${esc(n.title||"Anotação sem título")}</h3>${n.category?`<span class="note-category">${esc(n.category)}</span>`:""}</div><span class="note-date">${esc(noteDateLabel(n.updated||n.created))}</span></div>${n.body?`<div class="note-preview">${esc(n.body.length>420?n.body.slice(0,420)+"…":n.body)}</div>`:""}${items.length?`<div class="note-checklist"><div class="note-checklist-progress">${doneCount} de ${items.length} concluídos</div>${items.map(x=>`<label class="note-checklist-item ${x.done?'is-done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="toggleNoteChecklist(${Number(n.id)},${Number(x.id)},this.checked)"><span>${esc(x.text||"")}</span></label>`).join("")}</div>`:""}<div class="note-actions"><button aria-label="Editar anotação" onclick="editNote(${Number(n.id)})">${icon("pencil")}</button><button aria-label="Excluir anotação" onclick="deleteNote(${Number(n.id)})">${icon("trash")}</button></div></article>`}).join("");
+ list.innerHTML=filtered.map(n=>{const items=(Array.isArray(n.checklist)?n.checklist:[]).slice().sort((a,b)=>Number(!!a.done)-Number(!!b.done)),doneCount=items.filter(x=>x.done).length;return `<article class="note-card"><div class="note-card-top"><div style="min-width:0"><h3>${esc(n.title||"Anotação sem título")}</h3>${n.category?`<span class="note-category">${esc(n.category)}</span>`:""}</div><span class="note-date">${esc(noteDateLabel(n.updated||n.created))}</span></div>${n.body?`<div class="note-preview">${esc(n.body.length>420?n.body.slice(0,420)+"…":n.body)}</div>`:""}${items.length?`<div class="note-checklist"><div class="note-checklist-progress">${doneCount} de ${items.length} concluídos</div>${items.map(x=>`<label class="note-checklist-item ${x.done?'is-done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="toggleNoteChecklist(${Number(n.id)},${Number(x.id)},this.checked)"><span>${esc(x.text||"")}</span></label>`).join("")}</div>`:""}<div class="note-actions"><button aria-label="Editar anotação" onclick="editNote(${Number(n.id)})">${icon("pencil")}</button><button aria-label="Excluir anotação" onclick="deleteNote(${Number(n.id)})">${icon("trash")}</button></div></article>`}).join("");
 }
 function addNote(){editingNoteId=null;openModal("note")}
 function renderNoteChecklistEditor(){
  const box=document.getElementById("noteChecklistEditor");if(!box)return;
  if(!editingNoteChecklist.length){box.innerHTML='<p class="small">Nenhum item adicionado.</p>';return}
- box.innerHTML=editingNoteChecklist.map(x=>`<div class="note-checklist-edit-item"><input type="checkbox" aria-label="Concluir item" ${x.done?'checked':''} onchange="setNoteChecklistDone(${Number(x.id)},this.checked)"><input type="text" maxlength="180" value="${esc(x.text||"")}" aria-label="Texto do item" onchange="updateNoteChecklistText(${Number(x.id)},this.value)"><button type="button" aria-label="Remover item" onclick="removeNoteChecklistItem(${Number(x.id)})">${icon("trash")}</button></div>`).join("");
+ box.innerHTML=editingNoteChecklist.slice().sort((a,b)=>Number(!!a.done)-Number(!!b.done)).map(x=>`<div class="note-checklist-edit-item" data-note-checklist-id="${Number(x.id)}"><button type="button" class="note-checklist-drag" aria-label="Reordenar item" title="Arraste para reordenar" onpointerdown="startNoteChecklistDrag(event,${Number(x.id)})">${icon("grip-vertical")}</button><input type="checkbox" aria-label="Concluir item" ${x.done?'checked':''} onchange="setNoteChecklistDone(${Number(x.id)},this.checked)"><input type="text" maxlength="180" value="${esc(x.text||"")}" aria-label="Texto do item" onchange="updateNoteChecklistText(${Number(x.id)},this.value)"><button type="button" aria-label="Remover item" onclick="removeNoteChecklistItem(${Number(x.id)})">${icon("trash")}</button></div>`).join("");
 }
 function addNoteChecklistItem(){
  const input=document.getElementById("fNoteChecklistItem"),text=(input?.value||"").trim();if(!text)return;
  let itemId=Date.now();while(editingNoteChecklist.some(x=>String(x.id)===String(itemId)))itemId++;editingNoteChecklist.push({id:itemId,text,done:false});if(input)input.value="";renderNoteChecklistEditor();input?.focus();
 }
-function setNoteChecklistDone(id,done){const item=editingNoteChecklist.find(x=>String(x.id)===String(id));if(item)item.done=!!done}
+function setNoteChecklistDone(id,done){const item=editingNoteChecklist.find(x=>String(x.id)===String(id));if(item){item.done=!!done;renderNoteChecklistEditor()}}
+let noteChecklistDragId=null,noteChecklistDragPointer=null;
+function startNoteChecklistDrag(event,id){
+ if(event.button!==undefined&&event.button!==0)return;
+ event.preventDefault();noteChecklistDragId=String(id);noteChecklistDragPointer=event.pointerId;
+ const row=event.currentTarget.closest(".note-checklist-edit-item");row?.classList.add("is-dragging");
+ document.addEventListener("pointerup",finishNoteChecklistDrag,{once:true});
+ document.addEventListener("pointercancel",cancelNoteChecklistDrag,{once:true});
+}
+function cancelNoteChecklistDrag(){
+ document.querySelectorAll(".note-checklist-edit-item.is-dragging").forEach(row=>row.classList.remove("is-dragging"));
+ noteChecklistDragId=null;noteChecklistDragPointer=null;
+}
+function finishNoteChecklistDrag(event){
+ if(noteChecklistDragId===null||event.pointerId!==noteChecklistDragPointer){cancelNoteChecklistDrag();return}
+ const sourceId=noteChecklistDragId,targetRow=document.elementFromPoint(event.clientX,event.clientY)?.closest(".note-checklist-edit-item"),targetId=targetRow?.dataset.noteChecklistId;
+ const from=editingNoteChecklist.findIndex(x=>String(x.id)===sourceId);
+ if(from>=0&&targetId&&targetId!==sourceId){
+  const [moved]=editingNoteChecklist.splice(from,1),targetIndex=editingNoteChecklist.findIndex(x=>String(x.id)===String(targetId)),rect=targetRow.getBoundingClientRect(),after=event.clientY>rect.top+rect.height/2;
+  if(targetIndex>=0)editingNoteChecklist.splice(targetIndex+(after?1:0),0,moved);else editingNoteChecklist.push(moved);
+ }
+ cancelNoteChecklistDrag();renderNoteChecklistEditor();
+}
 function updateNoteChecklistText(id,text){const item=editingNoteChecklist.find(x=>String(x.id)===String(id));if(item)item.text=String(text||"").trim()}
 function removeNoteChecklistItem(id){editingNoteChecklist=editingNoteChecklist.filter(x=>String(x.id)!==String(id));renderNoteChecklistEditor()}
 function toggleNoteChecklist(noteId,itemId,checked){
