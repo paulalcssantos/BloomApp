@@ -688,6 +688,47 @@ button.habit-title:focus-visible,button.habit-icon:focus-visible{outline:2px sol
 .habit-stats-tile strong{color:#805844;font-size:29px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
 .habit-stats-tile span{color:#927F76;font-size:11px;text-align:center}
 .habit-stats-note{margin:15px 0 0;color:#927F76;font-size:11px;line-height:1.45}
+
+/* Ajuste de layout do checklist em Meu espaço */
+.note-checklist-edit-item{
+  display:grid!important;
+  grid-template-columns:24px minmax(0,1fr) 42px!important;
+  align-items:center!important;
+  gap:10px!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+}
+.note-checklist-edit-item input[type="checkbox"]{
+  width:20px!important;
+  min-width:20px!important;
+  max-width:20px!important;
+  height:20px!important;
+  flex:none!important;
+  margin:0!important;
+  padding:0!important;
+  accent-color:#A77B69!important;
+}
+.note-checklist-edit-item input[type="text"]{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:42px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:9px 12px!important;
+  flex:none!important;
+}
+.note-checklist-edit-item button{
+  width:42px!important;
+  min-width:42px!important;
+  height:42px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:0!important;
+  display:grid!important;
+  place-items:center!important;
+}
 </style>
 <script>
 const today=localDate(new Date()),weekNames=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],quotes=["Pequenos cuidados também mudam o dia.","Você pode recomeçar quantas vezes precisar.","Seu ritmo também é um ritmo válido.","Um pequeno passo já é movimento.","Reserve um espaço para você hoje."];
