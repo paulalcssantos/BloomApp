@@ -648,19 +648,15 @@ header,.nav{background:rgba(252,249,245,.98)!important;border-color:var(--bloom-
 
 
 <style id="bloom-insight-years">
-#insightPeriodTabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-#insightPeriodTabs>button,#insightYearsButton{appearance:none;-webkit-appearance:none;border:1px solid var(--line,#F0E7E1);background:#fff;color:var(--bistre,#704B39);border-radius:999px;padding:11px 16px;font:inherit;font-size:14px;line-height:1.2;min-height:42px;cursor:pointer}
-#insightPeriodTabs>button.active{background:#F8E6EA;border-color:#E8B3C0;color:#B66E80;font-weight:700}
-.insight-years-wrap{position:relative;display:inline-flex}
-#insightYearsButton{display:inline-flex;align-items:center;gap:7px}
-#insightYearsButton.active{background:#F8E6EA;border-color:#E8B3C0;color:#B66E80;font-weight:700}
-.insight-years-menu{position:absolute;z-index:30;top:calc(100% + 8px);left:0;min-width:190px;max-width:min(260px,80vw);max-height:260px;overflow-y:auto;padding:7px;background:#fff;border:1px solid #F0E7E1;border-radius:16px;box-shadow:0 12px 30px rgba(80,55,40,.14)}
+.insight-years-wrap{position:relative;display:inline-flex;align-items:center}
+#insightYearsButton{display:inline-flex;align-items:center;gap:5px}
+#insightYearsButton.active{background:#F7E7EA!important;border-color:#EABFC6!important;color:#514744!important;font-weight:800}
+.insight-years-menu{position:absolute;z-index:30;top:calc(100% + 7px);left:0;min-width:150px;max-width:min(220px,78vw);max-height:240px;overflow-y:auto;padding:6px;background:#fff;border:1px solid #F1EAE6;border-radius:14px;box-shadow:0 10px 25px rgba(80,55,40,.14)}
 .insight-years-menu[hidden],.insight-selected-year[hidden]{display:none!important}
-.insight-years-menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;border:0;border-radius:10px;background:transparent;color:#704B39;padding:12px;text-align:left;font:inherit;font-size:15px;cursor:pointer}
-.insight-years-menu button:active,.insight-years-menu button:hover{background:#FBF1F2}
-.insight-years-menu .insight-years-empty{padding:12px;color:#927F78;font-size:13px;line-height:1.4}
-.insight-selected-year{align-self:center;color:#927F78;font-size:12px;font-weight:600;padding:0 3px}
-@media(max-width:390px){#insightPeriodTabs{gap:7px}#insightPeriodTabs>button,#insightYearsButton{padding:10px 13px;font-size:13px}}
+.insight-years-menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;border:0;border-radius:9px;background:transparent!important;color:#514744!important;padding:9px 10px;text-align:left;font:inherit;font-size:12px;cursor:pointer}
+.insight-years-menu button:active,.insight-years-menu button:hover{background:#FBF1F2!important}
+.insight-years-menu .insight-years-empty{padding:9px 10px;color:#927F78;font-size:11px;line-height:1.4}
+.insight-selected-year{align-self:center;color:#927F78;font-size:11px;font-weight:600;padding:0 2px}
 </style>
 
 </head>
@@ -1026,7 +1022,7 @@ function updateWeeklySummary(a,b){
  const box=document.getElementById("weeklySummary");if(!box)return;
  box.style.display="block";
  const periodHeadings={week:"UM RETRATO DA SUA SEMANA",month:"UM RETRATO DO SEU MÊS",year:"UM RETRATO DO SEU ANO"};
- document.getElementById("periodSummaryHeading").textContent=periodHeadings[insightPeriod]+(insightPeriod==="year"?" · "+(Number(insightYear)||new Date().getFullYear()):"");
+ document.getElementById("periodSummaryHeading").textContent=insightPeriod==="year"&&insightYear?`${periodHeadings.year} · ${insightYear}`:periodHeadings[insightPeriod];
  const habitDates=new Set((state.habits||[]).flatMap(h=>(h.marks||[]).filter(d=>d>=a&&d<=b)));
  const sleepDates=[...new Set((state.sleepSessions||[]).filter(x=>x.date>=a&&x.date<=b).map(x=>x.date))];
  const avg=sleepDates.length?sleepDates.reduce((sum,d)=>sum+daySleepTotal(d),0)/sleepDates.length:0;
