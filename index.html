@@ -668,6 +668,12 @@ header,.nav{background:rgba(252,249,245,.98)!important;border-color:var(--bloom-
 <section id="home" class="page active">
 <div class="home-hero"><div class="hero-top"><div class="eyebrow" id="dateLine"></div><span class="hero-mark" data-icon="sprout"></span></div><h1 id="greeting">Bom dia!</h1><p>Um espaço para acompanhar a sua vida, com leveza.</p><div class="hero-foot"><span>HÁBITOS · TAREFAS · SONO · LEITURAS</span></div></div>
 <div class="stats"><div class="card stat"><span class="bubble" data-icon="sprout"></span><div class="label">Hábitos hoje</div><div class="num" id="habitCount">0/0</div></div><div class="card stat"><span class="bubble" data-icon="moon"></span><div class="label">Sono recente</div><div class="num" id="homeSleep">—</div></div><div class="card stat"><span class="bubble" data-icon="book-open"></span><div class="label">Em andamento</div><div class="num home-reading-title" id="homeBooks">—</div></div><div class="card stat"><span class="bubble" data-icon="list-check"></span><div class="label">Tarefas hoje</div><div class="num" id="homeTasks">0/0</div></div></div>
+<div class="card stat home-streak-card">
+  <span class="bubble" data-icon="flame"></span>
+  <div class="label">Maior sequência geral</div>
+  <div class="num" id="homeBestHabitStreak">0 dias</div>
+  <div class="home-streak-caption">dias consecutivos com pelo menos um hábito concluído</div>
+</div>
 
 <div class="section-head"><h2>Seu acompanhamento</h2></div><div class="card accompaniment-card"><div class="habit-row"><div class="habit-icon">'+"<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>"+'</div><div><div class="habit-title">Sono</div><div class="habit-frequency">Registre e acompanhe sua regularidade.</div></div><button class="secondary accompaniment-open" onclick="showPage('sleep')">Abrir</button></div><div class="habit-row"><div class="habit-icon pink">'+"<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 18V5a2 2 0 0 1 2-2h2a5 5 0 0 1 5 5 5 5 0 0 1 5-5h2a2 2 0 0 1 2 2v13h-4a5 5 0 0 0-5 3 5 5 0 0 0-5-3Z"/></svg>"+'</div><div><div class="habit-title">Leituras</div><div class="habit-frequency">Guarde seu progresso e seus livros.</div></div><button class="secondary accompaniment-open accompaniment-reading" onclick="showPage('reading')">Abrir</button></div><div class="habit-row"><div class="habit-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><div><div class="habit-title">Tarefas</div><div class="habit-frequency">Organize suas tarefas pontuais.</div></div><button class="secondary accompaniment-open" onclick="showPage('tasks')">Abrir</button></div></div>
 </section>
@@ -757,6 +763,30 @@ button.habit-title:focus-visible,button.habit-icon:focus-visible{outline:2px sol
   display:grid!important;
   place-items:center!important;
 }
+
+/* Card da maior sequência: mesma identidade dos indicadores da página inicial */
+#home .home-streak-card{
+  display:block;
+  width:100%;
+  min-height:100px;
+  margin:10px 0 18px;
+  padding:16px!important;
+  background:var(--bloom-brown)!important;
+  border:1px solid var(--bloom-brown)!important;
+  color:#FFFFFF!important;
+  box-shadow:0 5px 16px rgba(72,48,37,.10)!important;
+}
+#home .home-streak-card .label,
+#home .home-streak-card .num,
+#home .home-streak-card strong,
+#home .home-streak-card .home-streak-caption{color:#FFFFFF!important}
+#home .home-streak-card .bubble{
+  background:var(--bloom-pink-light)!important;
+  border:1px solid var(--bloom-pink-light)!important;
+  color:var(--bloom-rose)!important;
+}
+#home .home-streak-card .bubble svg{color:var(--bloom-rose)!important;stroke:var(--bloom-rose)!important}
+#home .home-streak-caption{font-size:11px;opacity:.88;margin-top:5px}
 </style>
 <script>
 const today=localDate(new Date()),weekNames=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],quotes=["Pequenos cuidados também mudam o dia.","Você pode recomeçar quantas vezes precisar.","Seu ritmo também é um ritmo válido.","Um pequeno passo já é movimento.","Reserve um espaço para você hoje."];
@@ -805,7 +835,7 @@ function openHabitStats(id){
 }
 function habitMarkup(h,date=today){let marked=done(h,date);return `<div class="habit-row"><button type="button" class="habit-icon habit-stats-trigger" aria-label="Ver estatísticas de ${esc(h.name)}" onclick="openHabitStats(${h.id})">${icon(habitIconName(h))}</button><div><button type="button" class="habit-title habit-stats-trigger ${marked?'is-done':''}" onclick="openHabitStats(${h.id})">${esc(h.name)}</button><div class="habit-frequency">${freqText(h.frequency)} · ${esc(h.area||"Pessoal")}</div></div><button class="check ${marked?'done':''}" aria-label="${marked?'Desmarcar hábito':'Marcar hábito'}" onclick="toggleHabit(${h.id},'${date}')">${marked?icon("check"):""}</button><button class="edit-icon" aria-label="Editar hábito" title="Editar hábito" onclick="editHabit(${h.id})">${icon("pencil")}</button><button class="delete-icon" aria-label="Excluir hábito" title="Excluir hábito" onclick="deleteHabit(${h.id})">${icon("trash")}</button></div>`}
 function taskMarkup(t, selectedDate=today){const planned=t.date||t.created||today,done=!!t.done,late=!done&&planned<today;return `<div class="task-entry ${done?'done':''}"><button class="task-entry-check ${done?'done':''}" type="button" aria-label="${done?'Desmarcar tarefa':'Concluir tarefa'}" onclick="toggleTask(${Number(t.id)},'${selectedDate}')">${done?icon('check'):''}</button><div class="task-entry-main"><div class="task-entry-title">${esc(t.name)}</div><div class="task-entry-meta"><span>${esc(t.area||'Pessoal')}</span>${late?`<span class="task-late">Atrasada desde ${fmt(planned)}</span>`:done?`<span class="task-done-label">Concluída</span>`:''}</div></div><div class="task-entry-actions"><button class="secondary" type="button" aria-label="Editar tarefa" onclick="editTask(${Number(t.id)})">${icon('pencil')}</button><button class="secondary" type="button" aria-label="Excluir tarefa" onclick="deleteTask(${Number(t.id)})">${icon('trash')}</button></div></div>`}
-function toggleHabit(id,date){if(date>today){alert("Você pode registrar hoje ou uma data anterior.");return}let h=state.habits.find(x=>x.id===id);if(!h)return;h.marks=h.marks||[];h.pointsDates=h.pointsDates||[];let was=done(h,date);h.marks=was?h.marks.filter(x=>x!==date):[...h.marks,date];if(!was&&!h.pointsDates.includes(date)){state.points=(state.points||0)+10;h.pointsDates.push(date)}else if(was&&h.pointsDates.includes(date)){state.points=Math.max(0,(state.points||0)-10);h.pointsDates=h.pointsDates.filter(x=>x!==date)}save();renderRoutine();renderHabitSummary()}
+function toggleHabit(id,date){if(date>today){alert("Você pode registrar hoje ou uma data anterior.");return}let h=state.habits.find(x=>x.id===id);if(!h)return;h.marks=h.marks||[];h.pointsDates=h.pointsDates||[];let was=done(h,date);h.marks=was?h.marks.filter(x=>x!==date):[...h.marks,date];if(!was&&!h.pointsDates.includes(date)){state.points=(state.points||0)+10;h.pointsDates.push(date)}else if(was&&h.pointsDates.includes(date)){state.points=Math.max(0,(state.points||0)-10);h.pointsDates=h.pointsDates.filter(x=>x!==date)}save();renderRoutine();renderHabitSummary();updateHomeBestHabitStreak()}
 function setHabitRecordDate(date){if(!date||date>today){alert("Escolha hoje ou uma data anterior.");document.getElementById("habitRecordDate").value=selectedHabitDate;return}selectedHabitDate=date;render()}
 function shiftHabitRecordDate(delta){let base=new Date(selectedHabitDate+"T12:00:00");base.setDate(base.getDate()+delta);let next=localDate(base);if(next>today)return;selectedHabitDate=next;render()}
 function habitRecordToday(){selectedHabitDate=today;render()}
@@ -832,8 +862,26 @@ function renderTasks(){const d=selectedTaskDate||today,label=document.getElement
 function toggleTask(id,date=selectedTaskDate||today){let t=state.tasks.find(x=>String(x.id)===String(id));if(!t)return;t.done=!t.done;if(t.done){t.completedAt=date;t.pointsAwarded=false}else{delete t.completedAt;t.pointsAwarded=false}save();renderTasks();if(document.getElementById('insights')?.classList.contains('active'))renderInsights() }
 function fmt(d){return new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}
 function durationText(start,end){if(!start||!end)return "—";let [sh,sm]=start.split(":").map(Number),[eh,em]=end.split(":").map(Number),mins=eh*60+em-(sh*60+sm);if(mins<=0)mins+=1440;return `${Math.floor(mins/60)}h${String(mins%60).padStart(2,"0")}`}
+function bestHabitStreakAllTime(){
+  const dates=[...new Set((state.habits||[]).flatMap(h=>(h.marks||[]).filter(d=>/^\\d{4}-\\d{2}-\\d{2}$/.test(d))))].sort();
+  let best=0,current=0,previous=null;
+  for(const date of dates){
+    const [y,m,d]=date.split("-").map(Number);
+    const dayNumber=Math.floor(Date.UTC(y,m-1,d)/86400000);
+    current=previous!==null&&dayNumber===previous+1?current+1:1;
+    if(current>best)best=current;
+    previous=dayNumber;
+  }
+  return best;
+}
+function updateHomeBestHabitStreak(){
+  const el=document.getElementById("homeBestHabitStreak");
+  if(!el)return;
+  const best=bestHabitStreakAllTime();
+  el.textContent=`${best} ${best===1?"dia":"dias"}`;
+}
 function render(){document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMemoryDetail();closeReadingDetail();closeHabitStats()}});
-document.getElementById("dateLine").textContent=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});document.getElementById("greeting").textContent=greeting();let currentBooks=state.books.filter(b=>b.status==="Lendo").sort((a,b)=>((b.started||"").localeCompare(a.started||""))||((Number(b.id)||0)-(Number(a.id)||0)));let currentBook=currentBooks[0]||null,homeBookEl=document.getElementById("homeBooks");homeBookEl.textContent=currentBook?(currentBook.title||"Livro em andamento"):"Nenhum livro";homeBookEl.style.fontSize=currentBook?((currentBook.title||"").length>85?"10px":(currentBook.title||"").length>60?"11px":(currentBook.title||"").length>38?"12px":(currentBook.title||"").length>24?"14px":"17px"):"14px";let sleepDates=[...new Set((state.sleepSessions||[]).map(s=>s.date).filter(Boolean))].sort();let sleepRecentDate=sleepDates[sleepDates.length-1];document.getElementById("homeSleep").textContent=sleepRecentDate?hoursLabel(daySleepTotal(sleepRecentDate)):"—";let tasksToday=(state.tasks||[]).filter(t=>{const planned=t.date||t.created||today;return planned===today||t.completedAt===today||(!t.done&&planned<today)}),tasksDoneToday=tasksToday.filter(t=>t.done).length;document.getElementById("homeTasks").textContent=`${tasksDoneToday}/${tasksToday.length}`;const todayWeekday=new Date(today+"T12:00:00").getDay();const expectedTodayHabits=state.habits.filter(h=>{const f=h.frequency||{type:"daily"};return f.type!=="specific"||(f.days||[]).includes(todayWeekday)});let dh=expectedTodayHabits.filter(h=>done(h,today)).length;document.getElementById("habitCount").textContent=`${dh}/${expectedTodayHabits.length}`;document.getElementById("habitList").innerHTML=state.habits.map(h=>habitMarkup(h,selectedHabitDate)).join("")||'<div class="empty">Sem hábitos cadastrados.</div>';let rd=document.getElementById("habitRecordDate");if(rd){rd.value=selectedHabitDate;rd.max=today}let hm=document.getElementById("habitSummaryMonth");if(hm){if(!hm.value)hm.value=today.slice(0,7);hm.max=today.slice(0,7)}renderHabitSummary();renderSleep();renderBooks();renderTasks();renderBackupStatus()}
+document.getElementById("dateLine").textContent=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});document.getElementById("greeting").textContent=greeting();let currentBooks=state.books.filter(b=>b.status==="Lendo").sort((a,b)=>((b.started||"").localeCompare(a.started||""))||((Number(b.id)||0)-(Number(a.id)||0)));let currentBook=currentBooks[0]||null,homeBookEl=document.getElementById("homeBooks");homeBookEl.textContent=currentBook?(currentBook.title||"Livro em andamento"):"Nenhum livro";homeBookEl.style.fontSize=currentBook?((currentBook.title||"").length>85?"10px":(currentBook.title||"").length>60?"11px":(currentBook.title||"").length>38?"12px":(currentBook.title||"").length>24?"14px":"17px"):"14px";let sleepDates=[...new Set((state.sleepSessions||[]).map(s=>s.date).filter(Boolean))].sort();let sleepRecentDate=sleepDates[sleepDates.length-1];document.getElementById("homeSleep").textContent=sleepRecentDate?hoursLabel(daySleepTotal(sleepRecentDate)):"—";let tasksToday=(state.tasks||[]).filter(t=>{const planned=t.date||t.created||today;return planned===today||t.completedAt===today||(!t.done&&planned<today)}),tasksDoneToday=tasksToday.filter(t=>t.done).length;document.getElementById("homeTasks").textContent=`${tasksDoneToday}/${tasksToday.length}`;const todayWeekday=new Date(today+"T12:00:00").getDay();const expectedTodayHabits=state.habits.filter(h=>{const f=h.frequency||{type:"daily"};return f.type!=="specific"||(f.days||[]).includes(todayWeekday)});let dh=expectedTodayHabits.filter(h=>done(h,today)).length;document.getElementById("habitCount").textContent=`${dh}/${expectedTodayHabits.length}`;updateHomeBestHabitStreak();document.getElementById("habitList").innerHTML=state.habits.map(h=>habitMarkup(h,selectedHabitDate)).join("")||'<div class="empty">Sem hábitos cadastrados.</div>';let rd=document.getElementById("habitRecordDate");if(rd){rd.value=selectedHabitDate;rd.max=today}let hm=document.getElementById("habitSummaryMonth");if(hm){if(!hm.value)hm.value=today.slice(0,7);hm.max=today.slice(0,7)}renderHabitSummary();renderSleep();renderBooks();renderTasks();renderBackupStatus()}
 function updateHabitOptions(){let s=document.getElementById("habitSelect"),old=s.value;s.innerHTML=state.habits.map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join("");if([...s.options].some(o=>o.value===old))s.value=old;renderYear()}
 function renderYear(){let y=Number(document.getElementById("yearSelect").value),h=state.habits.find(x=>x.id===Number(document.getElementById("habitSelect").value)),container=document.getElementById("yearGrid");if(!h){container.innerHTML='<div class="empty">Cadastre um hábito.</div>';return}let out="";for(let m=0;m<12;m++){let first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),cells="";for(let b=0;b<first.getDay();b++)cells+="<span></span>";for(let d=1;d<=n;d++){let date=localDate(new Date(y,m,d)),future=date>today,sel=date===document.getElementById("selectedDate").value;cells+=`<button ${future?'disabled':''} class="${done(h,date)?'done':''} ${sel?'selected':''}" onclick="selectHabitDate('${date}')">${done(h,date)?"✓":d}</button>`}out+=`<div class="month"><div class="month-name">${new Date(y,m,1).toLocaleDateString("pt-BR",{month:"short"}).replace(".","").toUpperCase()}</div><div class="month-days">${cells}</div></div>`}container.innerHTML=out}
 function selectHabitDate(date){document.getElementById("selectedDate").value=date;renderYear()}
@@ -904,7 +952,7 @@ function renderSleep(){
     `</div><p class="sleep-insight-note">Os totais e as médias consideram a soma do sono noturno e dos cochilos registrados em cada dia. As avaliações são opcionais e independentes da duração.</p>`;
   const history=document.getElementById("sleepHistory");
   if(history){
-    const dates=[...new Set(state.sleepSessions.map(s=>s.date))].sort().reverse();
+    const dates=[...new Set(sessionsInMonth.map(s=>s.date))].sort().reverse();
     history.innerHTML=dates.map(date=>`<div class="task"><span>${fmt(date)} · <b>${hoursLabel(daySleepTotal(date))}</b> ${daySleepTotal(date)>=8?"✓":""} ${(state.sleepRatings||{})[date]?`· ${{good:"Dormi bem",okay:"Mais ou menos",bad:"Dormi mal"}[(state.sleepRatings||{})[date]]}`:""}</span></div>`).join("")||'<div class="empty">Seus registros aparecerão aqui.</div>';
   }
 }
@@ -995,7 +1043,7 @@ function bookStatusChange(){let status=document.getElementById("fStatus").value;
 function editTask(id){const t=state.tasks.find(x=>String(x.id)===String(id));if(!t)return;editingTaskId=id;openModal('task');document.getElementById('modalTitle').textContent='Editar tarefa';document.getElementById('fName').value=t.name||'';document.getElementById('fArea').value=lifeAreas.includes(t.area)?t.area:'Pessoal';document.getElementById('fDate').value=t.date||t.created||today}
 function deleteTask(id){if(confirm("Excluir esta tarefa?")){state.tasks=state.tasks.filter(x=>String(x.id)!==String(id));save();renderTasks();if(document.getElementById("insights")?.classList.contains("active"))renderInsights()}}
 function editHabit(id){let x=state.habits.find(h=>String(h.id)===String(id));if(!x)return;openModal("habit");editingHabitId=x.id;document.getElementById("modalTitle").textContent="Editar hábito";document.getElementById("fName").value=x.name||"";document.getElementById("fArea").value=x.area||"Pessoal";document.getElementById("fFreq").value=x.frequency?.type||"daily";freqChange();(x.frequency?.days||[]).forEach(d=>{let cb=document.querySelector(`.day-picker input[value="${d}"]`);if(cb)cb.checked=true});document.getElementById("fTarget").value=x.frequency?.target||3} 
-function deleteHabit(id){let h=state.habits.find(x=>String(x.id)===String(id));if(!h)return;if(!confirm(`Excluir o hábito “${h.name}”? O histórico desse hábito também será removido.`))return;let earned=(h.pointsDates||[]).length*10;state.points=Math.max(0,(state.points||0)-earned);state.habits=state.habits.filter(x=>String(x.id)!==String(id));save();updateHabitOptions();}
+function deleteHabit(id){let h=state.habits.find(x=>String(x.id)===String(id));if(!h)return;if(!confirm(`Excluir o hábito “${h.name}”? O histórico desse hábito também será removido.`))return;let earned=(h.pointsDates||[]).length*10;state.points=Math.max(0,(state.points||0)-earned);state.habits=state.habits.filter(x=>String(x.id)!==String(id));save();updateHabitOptions();updateHomeBestHabitStreak();}
 function renderAchievements(){let tasks=state.tasks.filter(x=>x.done).length,habits=state.habits.reduce((n,x)=>n+(x.marks||[]).length,0),books=state.books.filter(x=>x.status==="Concluído").length,streak=0;for(let i=0;i<365;i++){let d=new Date();d.setDate(d.getDate()-i);let key=localDate(d);if(state.habits.some(x=>(x.marks||[]).includes(key)))streak++;else if(i>0)break}let all=[["Primeiro passo","Concluir a primeira tarefa",tasks>=1,"check-circle"],["Mãos à obra","Concluir 10 tarefas",tasks>=10,"list-check"],["Constância","Registrar 7 hábitos",habits>=7,"sprout"],["Ritmo próprio","Registrar hábitos em 7 dias consecutivos",streak>=7,"calendar-check"],["Leitora","Concluir o primeiro livro",books>=1,"book-open"],["Pequenas grandes vitórias","Acumular 100 pontos de brilho",state.points>=100,"award"]];document.getElementById("achievementList").innerHTML=all.map(a=>`<div class="achievement-card ${a[2]?"unlocked":"locked"}"><span class="achievement-medal">${icon(a[3])}</span><div class="achievement-copy"><b>${a[0]}</b><small>${a[1]}</small><em>${a[2]?"Conquista desbloqueada":"Continue avançando"}</em></div><span class="achievement-status">${icon(a[2]?"check-circle":"lock")}</span></div>`).join("")}
 function saveBackupCadence(v){state.settings.backupDays=+v;save();renderBackupStatus()}
 function markBackupDone(){state.settings.lastBackup=today;save();renderBackupStatus()}
