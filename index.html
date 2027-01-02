@@ -863,7 +863,7 @@ function toggleTask(id,date=selectedTaskDate||today){let t=state.tasks.find(x=>S
 function fmt(d){return new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}
 function durationText(start,end){if(!start||!end)return "—";let [sh,sm]=start.split(":").map(Number),[eh,em]=end.split(":").map(Number),mins=eh*60+em-(sh*60+sm);if(mins<=0)mins+=1440;return `${Math.floor(mins/60)}h${String(mins%60).padStart(2,"0")}`}
 function bestHabitStreakAllTime(){
-  const dates=[...new Set((state.habits||[]).flatMap(h=>(h.marks||[]).filter(d=>/^\\d{4}-\\d{2}-\\d{2}$/.test(d))))].sort();
+  const dates=[...new Set((state.habits||[]).flatMap(h=>(h.marks||[]).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d))))].sort();
   let best=0,current=0,previous=null;
   for(const date of dates){
     const [y,m,d]=date.split("-").map(Number);
